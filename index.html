@@ -112,24 +112,13 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Question Management (Admin) -->
-                    <div class="question-management">
-                        <details>
-                            <summary>⚙️ Manage Questions</summary>
-                            <div class="management-content">
-                                <h3>Edit Questions</h3>
-                                <button id="editQuestionsBtn" class="btn-secondary">Edit Question Templates</button>
-                                <button id="saveQuestionsBtn" class="btn-secondary" style="display: none;">Save Questions</button>
-                                <div id="editQuestionsPanel" style="display: none; margin-top: 15px;">
-                                    <textarea id="questionsJSON" rows="10" class="questions-json-editor"></textarea>
-                                    <p class="help-text">Edit the JSON format for questions above</p>
-                                </div>
-                            </div>
-                        </details>
-                    </div>
                 </div>
             </section>
+
+            <!-- Manage Questions Button (Top Right) -->
+            <button id="manageQuestionsBtn" class="manage-questions-btn">
+                <span class="icon">⚙️</span> Manage Questions
+            </button>
         </main>
 
         <!-- Modal for Configuration -->
@@ -155,6 +144,25 @@
                 </div>
                 <div class="modal-footer">
                     <button id="saveConfigBtn" class="btn-primary">Start Using (Free!)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Managing Questions -->
+        <div id="questionManagementModal" class="modal" style="display: none;">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2>Manage Questions</h2>
+                    <button class="modal-close-btn" aria-label="Close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <h3>Edit Question Templates</h3>
+                    <textarea id="questionsJSON" rows="15" class="questions-json-editor" placeholder="Edit questions in JSON format..."></textarea>
+                    <p class="help-text">Edit the JSON format for questions above</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="saveQuestionsBtn" class="btn-primary">Save Questions</button>
+                    <button class="modal-cancel-btn btn-secondary">Cancel</button>
                 </div>
             </div>
         </div>

@@ -304,9 +304,64 @@ class SmartSessionRecorder {
             });
         });
 
-        // Question management
-        document.getElementById('editQuestionsBtn').addEventListener('click', () => this.showEditQuestionsPanel());
-        document.getElementById('saveQuestionsBtn').addEventListener('click', () => this.saveQuestionTemplates());
+        // Manage Questions Modal
+        this.setupQuestionManagementModal();
+    }
+
+    /**
+     * Setup question management modal
+     */
+    setupQuestionManagementModal() {
+        const modal = document.getElementById('questionManagementModal');
+        const manageBtn = document.getElementById('manageQuestionsBtn');
+        const closeBtn = document.querySelector('.modal-close-btn');
+        const cancelBtn = document.querySelector('.modal-cancel-btn');
+        const saveBtn = document.getElementById('saveQuestionsBtn');
+
+        // Open modal
+        manageBtn.addEventListener('click', () => {
+            this.loadQuestionsIntoEditor();
+            modal.style.display = 'flex';
+            modal.classList.add('show');
+        });
+
+        // Close modal - close button
+        closeBtn.addEventListener('click', () => {
+            this.closeQuestionModal();
+        });
+
+        // Close modal - cancel button
+        cancelBtn.addEventListener('click', () => {
+            this.closeQuestionModal();
+        });
+
+        // Close modal - click outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                this.closeQuestionModal();
+            }
+        });
+
+        // Save questions
+        saveBtn.addEventListener('click', () => this.saveQuestionTemplates());
+    }
+
+    /**
+     * Load questions into editor
+     */
+    loadQuestionsIntoEditor() {
+        const questionsJSON = document.getElementById('questionsJSON');
+        const questions = wizardManager.sections;
+        questionsJSON.value = JSON.stringify(questions, null, 2);
+    }
+
+    /**
+     * Close question management modal
+     */
+    closeQuestionModal() {
+        const modal = document.getElementById('questionManagementModal');
+        modal.style.display = 'none';
+        modal.classList.remove('show');
     }
 
     /**
@@ -567,23 +622,6 @@ class SmartSessionRecorder {
     }
 
     /**
-     * Show edit questions panel
-     */
-    showEditQuestionsPanel() {
-        const editPanel = document.getElementById('editQuestionsPanel');
-        const editBtn = document.getElementById('editQuestionsBtn');
-        const saveBtn = document.getElementById('saveQuestionsBtn');
-        const textarea = document.getElementById('questionsJSON');
-
-        editBtn.style.display = 'none';
-        saveBtn.style.display = 'inline-block';
-        editPanel.style.display = 'block';
-
-        textarea.value = JSON.stringify(wizardManager.sections, null, 2);
-        textarea.focus();
-    }
-
-    /**
      * Save question templates
      */
     async saveQuestionTemplates() {
@@ -599,13 +637,10 @@ class SmartSessionRecorder {
                 await firebaseManager.saveQuestionTemplates(sections);
             }
 
-            // Reset UI
-            document.getElementById('editQuestionsPanel').style.display = 'none';
-            document.getElementById('saveQuestionsBtn').style.display = 'none';
-            document.getElementById('editQuestionsBtn').style.display = 'inline-block';
-
+            // Close modal and update UI
+            this.closeQuestionModal();
             this.renderWizardUI();
-            this.addSystemMessage('Question templates updated successfully');
+            this.addSystemMessage('✓ Question templates updated successfully');
         } catch (error) {
             console.error('Error saving templates:', error);
             this.showError('Invalid JSON format: ' + error.message);
