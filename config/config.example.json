@@ -1,0 +1,42 @@
+/**
+ * Configuration Template
+ * Copy this file to config/config.json and fill in your API keys
+ * This file is for reference - configuration is done through the UI on first run
+ */
+
+{
+  "firebase": {
+    "apiKey": "YOUR_FIREBASE_API_KEY",
+    "authDomain": "your-project.firebaseapp.com",
+    "projectId": "your-project-id",
+    "storageBucket": "your-project.appspot.com",
+    "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
+    "appId": "YOUR_APP_ID"
+  },
+  "openai": {
+    "apiKey": "sk-YOUR_OPENAI_API_KEY",
+    "model": "gpt-3.5-turbo",
+    "temperature": 0.3,
+    "maxTokens": 500
+  },
+  "googleCloud": {
+    "projectId": "your-gcp-project-id",
+    "apiKey": "YOUR_GOOGLE_CLOUD_API_KEY"
+  },
+  "speech": {
+    "languageCode": "en-US",
+    "encoding": "WEBM_OPUS",
+    "sampleRateHertz": 48000,
+    "enableAutomaticPunctuation": true
+  },
+  "questionMatching": {
+    "confidenceThreshold": 0.6,
+    "model": "fuzzy-keyword",
+    "enableAI": true
+  },
+  "recording": {
+    "autoTranscribe": true,
+    "saveTranscripts": true,
+    "autoMatch": true
+  }
+}

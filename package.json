@@ -1,0 +1,29 @@
+{
+  "name": "Smart Session Recording",
+  "version": "1.0.0",
+  "description": "Live session recording system with AI-powered question matching and multi-tab wizard interface",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server .",
+    "build": "echo 'No build required for this project'",
+    "lint": "echo 'Linting not configured'"
+  },
+  "keywords": [
+    "session-recording",
+    "transcription",
+    "ai-powered",
+    "question-matching",
+    "interview",
+    "wizard"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "firebase": "^10.7.0"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

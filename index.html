@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Session Recording - Keyworker Interview System</title>
+    <link rel="stylesheet" href="src/css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Smart Session Recording</h1>
+            <div class="session-info">
+                <span id="sessionTime">Session Time: 00:00</span>
+                <span id="recordingStatus" class="recording-status">Idle</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Side: Transcript Area -->
+            <section class="transcript-section">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="transcript">Transcript</button>
+                    <button class="tab-btn" data-tab="session-info">Session Info</button>
+                </div>
+
+                <div class="tab-content active" id="transcript">
+                    <div class="transcript-container">
+                        <div class="transcript-header">
+                            <h3>Live Conversation</h3>
+                            <button id="clearTranscript" class="btn-secondary">Clear</button>
+                        </div>
+                        <div class="transcript-body" id="transcriptBody">
+                            <p class="placeholder">Waiting for audio input...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="session-info">
+                    <div class="session-details">
+                        <h3>Session Details</h3>
+                        <div class="info-group">
+                            <label>Keyworker Name:</label>
+                            <input type="text" id="keyworkerName" placeholder="Enter keyworker name" class="info-input">
+                        </div>
+                        <div class="info-group">
+                            <label>Client Name:</label>
+                            <input type="text" id="clientName" placeholder="Enter client name" class="info-input">
+                        </div>
+                        <div class="info-group">
+                            <label>Session Date:</label>
+                            <input type="date" id="sessionDate" class="info-input">
+                        </div>
+                        <div class="info-group">
+                            <label>Notes:</label>
+                            <textarea id="sessionNotes" placeholder="Additional session notes" class="info-input" rows="4"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Controls -->
+                <div class="audio-controls">
+                    <button id="startRecording" class="btn-primary">
+                        <span class="icon">🎙️</span> Start Recording
+                    </button>
+                    <button id="stopRecording" class="btn-primary btn-danger" disabled>
+                        <span class="icon">⏹️</span> Stop Recording
+                    </button>
+                    <button id="pauseRecording" class="btn-secondary" disabled>
+                        <span class="icon">⏸️</span> Pause
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Side: Question Wizard -->
+            <section class="wizard-section">
+                <div class="wizard-container">
+                    <!-- Wizard Tabs/Sections -->
+                    <div class="wizard-tabs" id="wizardTabs">
+                        <!-- Tabs will be dynamically generated -->
+                    </div>
+
+                    <!-- Questions Display Area -->
+                    <div class="questions-area">
+                        <div class="section-header">
+                            <h2 id="currentSectionTitle">Section 1: Introduction</h2>
+                            <div class="section-progress">
+                                <span id="sectionProgress">0/0 questions completed</span>
+                            </div>
+                        </div>
+
+                        <div class="questions-list" id="questionsList">
+                            <!-- Questions will be dynamically rendered here -->
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div class="wizard-navigation">
+                            <button id="prevSection" class="btn-secondary" disabled>
+                                <span>← Previous Section</span>
+                            </button>
+                            <button id="nextSection" class="btn-secondary" disabled>
+                                <span>Next Section →</span>
+                            </button>
+                        </div>
+
+                        <!-- Section Completion Message -->
+                        <div id="sectionCompletionMessage" class="completion-message" style="display: none;">
+                            <div class="completion-content">
+                                <h3>✓ All Questions Completed!</h3>
+                                <p>We are moving to the next section.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Question Management (Admin) -->
+                    <div class="question-management">
+                        <details>
+                            <summary>⚙️ Manage Questions</summary>
+                            <div class="management-content">
+                                <h3>Edit Questions</h3>
+                                <button id="editQuestionsBtn" class="btn-secondary">Edit Question Templates</button>
+                                <button id="saveQuestionsBtn" class="btn-secondary" style="display: none;">Save Questions</button>
+                                <div id="editQuestionsPanel" style="display: none; margin-top: 15px;">
+                                    <textarea id="questionsJSON" rows="10" class="questions-json-editor"></textarea>
+                                    <p class="help-text">Edit the JSON format for questions above</p>
+                                </div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal for Configuration -->
+        <div id="configModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Initial Setup - Free Version</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="info-box" style="background: #d4edda; border: 1px solid #c3e6cb; padding: 15px; border-radius: 4px; margin-bottom: 15px;">
+                        <strong style="color: #155724;">✓ This version uses completely FREE services!</strong>
+                        <p style="margin-top: 8px; font-size: 14px; color: #155724;">
+                            • Speech Recognition: Web Speech API (browser built-in)<br>
+                            • Question Matching: Smart fuzzy matching (local processing)<br>
+                            • Cost: $0 forever!
+                        </p>
+                    </div>
+                    <div class="form-group">
+                        <label>Firebase Project ID (Optional):</label>
+                        <input type="text" id="firebaseProjectId" class="form-control" placeholder="your-project-id (optional - for cloud backup)">
+                        <p style="font-size: 12px; color: #6c757d; margin-top: 5px;">Leave empty to use browser storage only</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="saveConfigBtn" class="btn-primary">Start Using (Free!)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="src/js/modules/firebaseConfig.js"></script>
+    <script src="src/js/modules/audioRecorder.js"></script>
+    <script src="src/js/modules/questionMatcher.js"></script>
+    <script src="src/js/modules/wizardManager.js"></script>
+    <script src="src/js/app.js"></script>
+</body>
+</html>
